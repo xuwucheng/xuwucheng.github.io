@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>七夕快乐，我的爱人</title>
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Ma Shan Zheng', cursive;
+            background: linear-gradient(to bottom, #0a0a2a, #1a1a40, #0c0c27);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 100vh;
+            max-height: 700px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        /* 星空背景 */
+        .sky {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 4s infinite ease-in-out;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        /* 银河 */
+        .milky-way {
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0) 100%);
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.6;
+            z-index: 2;
+        }
+        
+        /* 爱心元素 */
+        .heart {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 80px;
+            height: 80px;
+            z-index: 3;
+            font-size: 70px;
+            text-align: center;
+            line-height: 80px;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.8));
+        }
+        
+        .blue-heart {
+            left: 15%;
+            color: #3498db;
+            animation: move-blue-heart 10s forwards;
+        }
+        
+        .pink-heart {
+            right: 15%;
+            color: #e74c3c;
+            animation: move-pink-heart 10s forwards;
+        }
+        
+        @keyframes move-blue-heart {
+            0% { left: 15%; }
+            70%, 100% { left: 50%; transform: translate(-50%, -50%); }
+        }
+        
+        @keyframes move-pink-heart {
+            0% { right: 15%; }
+            70%, 100% { right: 50%; transform: translate(50%, -50%); }
+        }
+        
+        /* 相遇效果 */
+        .heart-meet {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            font-size: 100px;
+            color: #ff4d94;
+            z-index: 4;
+            opacity: 0;
+            animation: heart-meet-animation 2s 8s forwards;
+            filter: drop-shadow(0 0 15px rgba(255, 77, 148, 0.8));
+        }
+        
+        @keyframes heart-meet-animation {
+            0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+        
+        /* 文字动画 */
+        .text-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+        
+        .text {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            font-size: 1.8rem;
+            opacity: 0;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
+            padding: 0 20px;
+        }
+        
+        .text-1 {
+            top: 15%;
+            color: #FF69B4;
+            animation: fade-text 3s 1s forwards;
+        }
+        
+        .text-2 {
+            top: 25%;
+            color: #FFB6C1;
+            animation: fade-text 3s 4s forwards;
+        }
+        
+        .text-3 {
+            bottom: 30%;
+            color: #FF69B4;
+            animation: fade-text 3s 7s forwards;
+        }
+        
+        .text-4 {
+            bottom: 20%;
+            color: #FFB6C1;
+            animation: fade-text 3s 9s forwards;
+        }
+        
+        @keyframes fade-text {
+            0% { opacity: 0; transform: translateY(20px); }
+            30% { opacity: 1; transform: translateY(0); }
+            70% { opacity: 1; transform: translateY(0); }
+            100% { opacity: 0; transform: translateY(-20px); }
+        }
+        
+        /* 爱心动画 */
+        .hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 6;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 24px;
+            color: #ff4d94;
+            opacity: 0;
+            animation: float-heart 3s ease-in-out;
+        }
+        
+        @keyframes float-heart {
+            0% { opacity: 0; transform: translateY(0) scale(0.5); }
+            20% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(-100px) scale(1.5); }
+        }
+        
+        /* 标题和结束语 */
+        .title {
+            font-size: 2.8rem;
+            color: #FF69B4;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 15px rgba(255, 105, 180, 0.8);
+            opacity: 0;
+            animation: fade-in 2s 0.5s forwards;
+            z-index: 7;
+        }
+        
+        .ending {
+            position: absolute;
+            bottom: 15%;
+            font-size: 2rem;
+            color: #FFB6C1;
+            text-align: center;
+            width: 100%;
+            opacity: 0;
+            animation: fade-in 2s 11s forwards;
+            z-index: 7;
+            text-shadow: 0 0 10px rgba(255, 182, 193, 0.7);
+        }
+        
+        @keyframes fade-in {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        /* 自定义心跳按钮 */
+        .heart-btn {
+            position: absolute;
+            bottom: 8%;
+            background: rgba(255, 105, 180, 0.3);
+            color: white;
+            border: 2px solid #FF69B4;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 1.4rem;
+            cursor: pointer;
+            z-index: 7;
+            opacity: 0;
+            animation: fade-in 2s 12s forwards;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+        }
+        
+        .heart-btn:hover {
+            background: rgba(255, 105, 180, 0.5);
+            transform: scale(1.05);
+        }
+        
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .text {
+                font-size: 1.4rem;
+            }
+            
+            .heart {
+                width: 60px;
+                height: 60px;
+                font-size: 50px;
+                line-height: 60px;
+            }
+            
+            .heart-meet {
+                font-size: 70px;
+            }
+            
+            .title {
+                font-size: 2.2rem;
+            }
+            
+            .ending {
+                font-size: 1.6rem;
+                bottom: 16%;
+            }
+            
+            .heart-btn {
+                bottom: 10%;
+                font-size: 1.2rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .text {
+                font-size: 1.2rem;
+            }
+            
+            .heart {
+                width: 50px;
+                height: 50px;
+                font-size: 40px;
+                line-height: 50px;
+            }
+            
+            .heart-meet {
+                font-size: 60px;
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .ending {
+                font-size: 1.4rem;
+                bottom: 18%;
+            }
+            
+            .heart-btn {
+                bottom: 12%;
+                font-size: 1.1rem;
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">七夕快乐，我的最爱</h1>
+        
+        <div class="sky" id="sky"></div>
+        <div class="milky-way"></div>
+        
+        <div class="heart blue-heart">❤</div>
+        <div class="heart pink-heart">❤</div>
+        <div class="heart-meet">❤</div>
+        
+        <div class="text-container">
+            <div class="text text-1">在这星河璀璨的夜晚，我想起了你</div>
+            <div class="text text-2">你是我生命中最美的奇迹</div>
+            <div class="text text-3">愿我们的爱情，跨越时空，永恒如星</div>
+            <div class="text text-4">每一天都因你而变得特别</div>
+        </div>
+        
+        <div class="hearts" id="hearts"></div>
+        
+        <div class="ending">爱你，不止七夕，更在朝朝暮暮</div>
+        
+        <button class="heart-btn" onclick="createHeartsBurst()">❤️ 永远爱你</button>
+    </div>
+
+    <script>
+        // 创建星星
+        function createStars() {
+            const sky = document.getElementById('sky');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDelay = `${Math.random() * 4}s`;
+                
+                sky.appendChild(star);
+            }
+        }
+        
+        // 创建爱心动画
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            
+            setInterval(() => {
+                if (Math.random() > 0.5) {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '❤';
+                    
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = `${50 + Math.random() * 30}%`;
+                    
+                    heartsContainer.appendChild(heart);
+                    
+                    // 移除爱心元素
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 3000);
+                }
+            }, 800);
+        }
+        
+        // 创建爱心爆发效果
+        function createHeartsBurst() {
+            const heartsContainer = document.getElementById('hearts');
+            
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                heart.innerHTML = '❤';
+                
+                heart.style.left = `${50 + (Math.random() - 0.5) * 30}%`;
+                heart.style.top = `${50 + (Math.random() - 0.5) * 30}%`;
+                
+                heartsContainer.appendChild(heart);
+                
+                // 移除爱心元素
+                setTimeout(() => {
+                    heart.remove();
+                }, 3000);
+            }
+        }
+        
+        // 页面加载完成后初始化
+        window.addEventListener('load', () => {
+            createStars();
+            setTimeout(createHearts, 7000);
+        });
+    </script>
+</body>
+</html>
